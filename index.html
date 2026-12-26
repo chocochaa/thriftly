@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thriftly</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.55 'Segoe UI',Arial,sans-serif;color:#3a2427;background:radial-gradient(circle at 10% 10%,#F3E8C8,transparent 45%),radial-gradient(circle at 90% 30%,#D4A59A,transparent 45%),#FBF9F6 fixed}
+h1,h2,h3{font-family:Georgia,serif;color:#6B3037;line-height:1.2;margin:0 0 10px}
+header,.card{background:rgba(255,255,255,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(107,48,55,.09);border-radius:18px}
+header{position:sticky;top:8px;z-index:5;margin:8px;padding:10px 16px}
+header h2{margin:0 0 6px}
+nav{display:flex;gap:6px;overflow-x:auto}
+button{background:#6B3037;color:#fff;border:1px solid #6B3037;border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer;white-space:nowrap}
+button.g{background:transparent;color:#6B3037;border-color:#D4A59A}
+button.on{background:#6B3037;color:#fff}
+main{max-width:1040px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-bottom:16px}
+.card{padding:18px}
+input,select,textarea{display:block;width:100%;margin:4px 0 12px;padding:10px;border:1px solid #D4A59A;border-radius:10px;background:rgba(255,255,255,.8);font:inherit}
+.foto{width:100%;height:220px;border-radius:12px;object-fit:cover;display:block}
+.harga{font-size:1.2rem;font-weight:700;color:#6B3037}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #F3E8C8}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h2{margin:0;cursor:pointer}
+#aksi{display:flex;gap:6px}
+.ikon{position:relative;width:42px;height:42px;padding:9px;display:grid;place-items:center}
+.ikon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ikon i{position:absolute;top:-3px;right:-3px;min-width:18px;border-radius:9px;background:#D4A59A;color:#3a2427;font:700 11px/18px Arial}
+#nav{justify-content:center;margin-top:8px}
+#nav:empty{display:none}
+.hero{position:relative;border-radius:20px;overflow:hidden;margin-bottom:18px;background:#F3E8C8}
+.hero img{width:100%;height:clamp(300px,45vw,440px);object-fit:cover;object-position:right;display:block}
+.hero div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6%;background:linear-gradient(90deg,#FBF9F6ee 30%,#FBF9F600 75%)}
+.hero h1{font-size:clamp(1.8rem,5vw,3.2rem);max-width:11em}
+.prof{display:flex;align-items:center;gap:14px;background:#6B3037;color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.prof h2{color:#fff;margin:0}
+.ava{width:60px;height:60px;border-radius:50%;background:#F3E8C8;color:#6B3037;display:grid;place-items:center;font:700 24px Georgia;flex:none}
+.menu4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.menu4 button{background:none;border:0;color:#3a2427;padding:6px 2px;white-space:normal;font-size:13px}
+.menu4 b{display:block;font-size:20px;color:#6B3037}
+.baris{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid #F3E8C8;border-radius:0;color:#3a2427;padding:13px 0;text-align:left}
+.card+.card{margin-top:14px}
+.grid>.card+.card{margin-top:0}
+.cl{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #eee0d8;border-radius:0;color:#3a2427;padding:14px 0;text-align:left}
+.cl .ava{width:48px;height:48px;font-size:19px}
+.cl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.room{height:52vh;overflow-y:auto;background:#eee8e4;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:80%;background:#fff;border-radius:14px;padding:8px 12px;align-self:flex-start}
+.b.saya{background:#F3E8C8;align-self:flex-end}
+.b small{display:block;text-align:right;opacity:.6}
+.bar{display:flex;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=text],.bar input:not([type]){margin:0;border-radius:99px}
+.plus{font-size:28px;line-height:36px;width:40px;text-align:center;border:1px solid #6B3037;border-radius:50%;cursor:pointer;flex:none}
+@media print{header,.noprint{display:none!important}.card{box-shadow:none;border:2px dashed #000}body{background:#fff}}
+.opsi{display:flex;gap:10px;border:1px solid #D4A59A;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.opsi input{width:auto;margin:0}
+.opsi.on{border-color:#2a8f7f;background:#eef8f5}
+.opsi span{flex:1}
+.status{background:#6B3037;color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.status h2{color:#fff}
+.lekat{position:sticky;bottom:8px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 4px 20px #0002;margin-top:14px}
+[hidden]{display:none!important}
+.plus{display:block;height:40px}
+.foto{height:auto;aspect-ratio:1/1;object-fit:contain;background:#ffffff}
+</style>
+</head>
+<body>
+<header><div class="top"><h2 onclick="ke(user==='jual'?'dashboard':'beranda')">Thriftly</h2><div id="aksi"></div></div><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const $=id=>document.getElementById(id), rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opt=a=>a.map(x=>`<option>${x}</option>`).join('');
+const card=(isi)=>`<div class="card">${isi}</div>`, row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
+
+/* Gambar buatan: kain bertekstur dengan bayangan */
+function gbr(j,warna){
+ const bentuk={Atasan:'M70 45 105 32q20 22 40 0l35 13 45 45-30 30-17-16v111q-53 12-106 0V104l-17 16-30-30z',Bawahan:'M85 30h80l18 195h-40L125 90l-18 135H67z',Set:'M95 30h60l-8 55 48 135q-70 25-140 0l48-135z'}[j];
+ const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250"><defs><linearGradient id="a"><stop stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#000" stop-opacity=".12"/><stop offset=".8" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><filter id="k"><feTurbulence baseFrequency=".8" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="250" height="250" fill="#ece4dc"/><path d="${bentuk}" fill="#000" opacity=".25" filter="url(#b)" transform="translate(7 9)"/><path d="${bentuk}" fill="${warna}"/><path d="${bentuk}" fill="url(#a)"/><path d="${bentuk}" filter="url(#k)"/></svg>`;
+ return 'data:image/svg+xml,'+encodeURIComponent(s);
+}
+/* Foto asli: taruh file di folder "foto" di sebelah HTML ini */
+const foto=b=>`<img class="foto" alt="${esc(b.n)}" src="${b.f}" onerror="this.onerror=null;this.src='${gbr(b.k,b.w)}'">`;
+
+let user=null,hal='beranda',tujuan=null,keranjang=[],bayar=[],pesanan=[],tarik=[],saldo=250000,prog={deals:false,go:false},tagihan=null;
+let barang=[
+ {n:'Blouse katun',h:55000,k:'Atasan',u:'M',c:'Seperti baru',w:'#c9877b',f:'blouse.jpg'},
+ {n:'Celana jeans',h:85000,k:'Bawahan',u:'L',c:'Baik',w:'#45668c',f:'jeans.jpg'},
+ {n:'Dress marun',h:120000,k:'Set',u:'S',c:'Ada minus',w:'#6B3037',f:'dress.jpg'}];
+let chats=[],aktif=0;
+let mitra=[
+ {t:'repair',n:'Tailory Official',j:'Permak ukuran, potong celana, resleting',min:15000,max:60000,p:['permak1.jpg','permak2.jpg','permak3.jpg']},
+ {t:'repair',n:'Fit n Fix',j:'Jahit robek dan tambal pakaian',min:10000,max:50000,p:['tambal1.jpg','tambal2.jpg','tambal3.jpg']},
+ {t:'upcycle',n:'Revora Studio',j:'Redesign dan produk baru dari baju lama',min:45000,max:150000,p:['redesign1.jpg','redesign2.jpg','redesign3.jpg']}];
+const rentang=m=>rp(m.min)+' – '+rp(m.max);
+const porto=m=>'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'+m.p.slice(0,3).map((f,i)=>foto({n:'Karya '+(i+1),f,k:['Atasan','Bawahan','Set'][i%3],w:['#c9877b','#45668c','#6B3037'][i%3]}).replace('class="foto"','class="foto" style="height:90px"')).join('')+'</div>';
+const daftar=(t,judul)=>`<h2>${judul}</h2><p>Pilih mitra, diskusikan lewat chat, lalu sepakati harga.</p><div class="grid">`+mitra.map((m,i)=>m.t!==t?'':card(`${porto(m)}<h3>${esc(m.n)}</h3><p>${esc(m.j)}<br>★ 4,8</p><p class="harga">${rentang(m)}</p><button onclick="mulai(${i})">Pilih &amp; chat</button>`)).join('')+'</div>';
+function mulai(i){if(!user){tujuan=hal;return ke('login')}let c=chats.findIndex(x=>x.m===i&&!x.lunas);if(c<0){chats.push({m:i,msg:[],tawar:0});c=chats.length-1}aktif=c;ke('room')}
+const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+function kirimPesan(e){e.preventDefault();const t=e.target.t.value.trim();if(t){chats[aktif].msg.push({d:user,t,w:jam()});render()}}
+function lampir(i){const f=i.files[0];if(f){chats[aktif].msg.push({d:user,t:f.name,g:f.type.startsWith('image/')?URL.createObjectURL(f):'',w:jam()});render()}}
+function tawarkan(e){e.preventDefault();const c=chats[aktif],m=mitra[c.m],h=+e.target.h.value;if(h<m.min||h>m.max)return alert('Harga harus dalam rentang '+rentang(m));c.tawar=h;render()}
+function setuju(){const c=chats[aktif],m=mitra[c.m];dariKeranjang=false;bayar=[{n:(m.t==='repair'?'Repair':'Redesign')+' oleh '+m.n,h:c.tawar,k:'Jasa',chat:c}];ke('bayar')}
+const lawan=c=>user==='jual'?(c.nama||'Pembeli'):c.m>=0?mitra[c.m].n:'Toko Saya';
+function daftarChat(){return card('<h2>Chat</h2>'+(chats.map((c,i)=>{const p=c.msg[c.msg.length-1];return `<button class="cl" onclick="aktif=${i};ke('room')"><div class="ava">${esc(lawan(c)[0])}</div><span><b>${esc(lawan(c))}</b><br>${p?esc(p.t):'Mulai percakapan'}</span><small>${p?p.w:''}</small></button>`}).join('')||'<p>Belum ada chat.</p>'))}
+function ruang(){
+ const c=chats[aktif],m=mitra[c.m],jual=user==='jual';
+ return card(`<div class="bar" style="margin:0 0 10px"><button class="g" aria-label="Kembali" onclick="ke('chat')">←</button><div><b>${esc(lawan(c))}</b><br><small>● Online${m?' · '+rentang(m):''}</small></div></div><div class="room">`+(c.msg.map(p=>`<div class="b ${p.d===user?'saya':''}">${p.g?`<img src="${p.g}" alt="Lampiran" style="max-width:100%;border-radius:8px">`:esc(p.t)}<small>${p.w}</small></div>`).join('')||'<div class="b">Halo! Ceritakan model atau bagian yang ingin dikerjakan.</div>')+(c.tawar&&!c.lunas?`<div class="b ${jual?'saya':''}"><b>Penawaran ${rp(c.tawar)}</b>${jual?'':'<br><button onclick="setuju()">Setuju &amp; bayar</button>'}</div>`:'')+(c.lunas?'<div class="b"><b>Pesanan sudah dibayar.</b></div>':'')+`</div><form class="bar" onsubmit="kirimPesan(event)"><label class="plus" title="Lampirkan file">+<input type="file" hidden onchange="lampir(this)"></label><input name="t" placeholder="Tulis pesan..." autocomplete="off"><button aria-label="Kirim">➤</button></form>`+(jual&&m&&!c.lunas?`<form class="bar" onsubmit="tawarkan(event)"><input name="h" type="number" placeholder="Harga kesepakatan" required><button>Tawarkan</button></form>`:''))
+}
+function gabung(e){e.preventDefault();const f=e.target,min=+f.min.value,max=+f.max.value,p=[...f.p.files];if(p.length<3)return alert('Unggah minimal 3 foto karya');if(max<min)return alert('Harga maksimum harus lebih besar dari minimum');mitra.push({t:f.jenis.value,n:f.n.value,j:f.j.value,min,max,p:p.map(x=>URL.createObjectURL(x))});alert('Layanan sudah tampil untuk pembeli');render()}
+const kurir={'JNE Reguler':9000,'J&T Express':10000,'SiCepat':8000,'AnterAja':8500};
+const kota={Jakarta:[-6.2,106.82],Bogor:[-6.6,106.8],Karawang:[-6.3,107.3],Bandung:[-6.91,107.61],Semarang:[-6.99,110.42],Yogyakarta:[-7.8,110.37],Surabaya:[-7.25,112.75],Malang:[-7.98,112.63],Denpasar:[-8.65,115.22],Mataram:[-8.58,116.12],Medan:[3.59,98.67],Padang:[-0.95,100.35],Pekanbaru:[.51,101.45],Palembang:[-2.99,104.76],'Bandar Lampung':[-5.43,105.26],Pontianak:[-.03,109.34],Banjarmasin:[-3.32,114.59],Samarinda:[-.5,117.15],Makassar:[-5.15,119.43],Manado:[1.47,124.84],Ambon:[-3.7,128.18],Jayapura:[-2.53,140.72]};
+let tokoKota='Jakarta',kurirPilih='JNE Reguler',detail=0;
+function km(a,b){const d=Math.PI/180,[x,y]=kota[a],[u,v]=kota[b],h=Math.sin((u-x)*d/2)**2+Math.cos(x*d)*Math.cos(u*d)*Math.sin((v-y)*d/2)**2;return Math.max(5,Math.round(12742*Math.asin(Math.sqrt(h))))}
+const tarifKirim=(n,j)=>(kurir[n]+Math.round(j*12/500)*500)*Math.ceil(berat(bayar))*(bayar[0].k==='Jasa'?2:1);
+const tiba=j=>{const [a,b]=j<100?[1,2]:j<500?[2,3]:j<1500?[3,5]:[5,7],t=n=>new Date(Date.now()+n*864e5).toLocaleDateString('id-ID',{day:'numeric',month:'short'});return t(a)+' – '+t(b)};
+const pilihKurir=n=>{kurirPilih=n;ringkas()};
+const potong=p=>({admin:p.h*tarif[p.k],deals:p.k!=='Jasa'&&prog.deals?p.h*.045:0,go:p.k!=='Jasa'&&prog.go?p.h*.03:0});
+const berat=a=>a.reduce((t,b)=>t+({Atasan:.3,Bawahan:.7,Set:.8,Jasa:.5}[b.k]),0);
+const paket=kg=>(kg<=1?'Kecil':kg<=3?'Sedang':'Besar')+' · '+Math.ceil(kg)+' kg';
+let dariKeranjang=false,pilih=0;
+
+let infoJudul='',libur=false;
+function spanduk(){
+ const baju=[['#c9877b',0],['#6B3037',1],['#F3E8C8',0],['#45668c',0],['#D4A59A',1]].map(([w,d],i)=>`<g transform="translate(${520+i*125} 90)"><path d="M55 30q0-30 15-22M55 30 15 55h80z" fill="none" stroke="#8a6a50" stroke-width="5"/><path d="${d?'M30 50h50l-8 65 45 180q-62 22-124 0l45-180z':'M28 50q27 24 54 0l48 40-22 36-15-12v180q-38 12-76 0V114l-15 12-22-36z'}" fill="${w}"/></g>`).join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450"><rect width="1200" height="450" fill="#eaded4"/><rect y="390" width="1200" height="60" fill="#cbb29c"/><path d="M500 97h660M520 97v300M1145 97v300" stroke="#8a6a50" stroke-width="9"/>${baju}</svg>`;
+ return `<div class="hero"><img alt="Koleksi pakaian preloved" src="banner thriftly.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,${encodeURIComponent(svg)}'"><div><h1>THRIFTLY</h1><p>Preloved pilihan, permak, dan redesign.</p><button onclick="$('jelajah').scrollIntoView({behavior:'smooth'})">Lihat koleksi</button></div></div>`;
+}
+function info(j){infoJudul=j;ke('info')}
+const garis=(n,aksi,ket='')=>`<button class="baris" onclick="${aksi}"><span>${n}</span><span>${ket} ›</span></button>`;
+const kotak=a=>'<div class="menu4">'+a.map(([n,v,x])=>`<button onclick="${x}"><b>${v}</b>${n}</button>`).join('')+'</div>';
+const umum=()=>card('<h3>Bantuan dan pengaturan</h3>'+['Pusat Bantuan','Feedback','Akun & Keamanan'].map(n=>garis(n,`info('${n}')`)).join('')+garis('Keluar','keluar()'));
+function profil(){
+ const hit=f=>pesanan.filter(f).length;
+ if(user==='jual')return `<div class="prof"><div class="ava">T</div><div><h2>Toko Saya</h2>Penjual Thriftly</div></div>`+card(kotak([['Kunjungi toko','⌂',"info('Kunjungi Toko')"],['Dekorasi toko','✎',"info('Dekorasi Toko')"],['Produk',barang.length,"ke('produk')"],['Pesanan',hit(p=>p.s<3),"ke('masukan')"]]))+card('<h3>Data performa toko</h3>'+row('Kesehatan toko','Baik')+row('Penilaian toko','4,9 / 5')+row('Penjual Star','Belum'))+card('<h3>Keuangan</h3>'+garis('Penghasilan saya',"ke('keuangan')")+garis('Saldo penjual',"ke('keuangan')",rp(saldo))+garis('Rekening bank',"info('Rekening Bank')"))+card(`<h3>Toko</h3><label>Lokasi toko (asal pengiriman)<select onchange="tokoKota=this.value">${Object.keys(kota).map(k=>`<option ${k===tokoKota?'selected':''}>${k}</option>`).join('')}</select></label>`+garis('Program penjual',"ke('program')")+garis('Jasa dan portofolio',"ke('jasaku')")+garis('Fitur toko libur','libur=!libur;render()',libur?'Aktif':'Nonaktif'))+umum();
+ return `<div class="prof"><div class="ava">P</div><div><h2>Pengguna Thriftly</h2>Member Silver · 0 Mengikuti</div></div>`+card('<h3>Pesanan saya</h3>'+kotak([['Belum bayar',tagihan?1:0,tagihan?"ke('instruksi')":"ke('pesanan')"],['Dikemas',hit(p=>p.s<2),"ke('pesanan')"],['Dikirim',hit(p=>p.s===2),"ke('pesanan')"],['Beri penilaian',hit(p=>p.s===3),"ke('ulasan')"]])+garis('Lihat riwayat pesanan',"ke('pesanan')"))+card('<h3>Dompet saya</h3>'+kotak([['ThriftPay','Rp0',"info('ThriftPay')"],['Koin',0,"info('Koin Thriftly')"],['Voucher','2',"info('Voucher Saya')"],['Alamat','⌖',"info('Alamat Saya')"]]))+card('<h3>Aktivitas saya</h3>'+garis('Keranjang',"ke('keranjang')")+garis('Favorit saya',"info('Favorit Saya')")+garis('Terakhir dilihat',"info('Terakhir Dilihat')"))+umum();
+}
+let cetak=0;
+function resi(){const p=pesanan[cetak],t=p.t;return card(`<h2>Thriftly · ${esc(t.kurir)}</h2>`+row('No. resi',p.no)+row('Penerima',esc(t.nama))+row('No. HP',esc(t.hp))+row('Alamat',esc(t.alamat))+row('Barang',esc(p.n))+row('Paket',paket(t.kg))+row('Pembayaran',t.m))+`<div class="noprint"><br><button onclick="window.print()">Cetak</button> <button class="g" onclick="ke('masukan')">Kembali</button></div>`}
+const status=['Menunggu diproses','Diproses','Dikirim','Selesai'];
+const tarif={Atasan:.06,Bawahan:.05,Set:.08,Jasa:.04};
+
+function ke(h){
+ if(user==='beli'&&h==='beranda')h='thrift';
+ if(!user&&['rincian','resi','room','info','profil','chat','keranjang','bayar','instruksi','pesanan','ulasan'].includes(h)){tujuan=h;h='login'}
+ hal=h;render();scrollTo(0,0);
+}
+function masuk(e){e.preventDefault();user=e.target.peran.value;const t=tujuan;tujuan=null;ke(user==='jual'?'dashboard':t||'thrift')}
+function keluar(){user=null;tagihan=null;keranjang=[];bayar=[];ke('beranda')}
+function beli(i){if(!user){tujuan='thrift';return ke('login')}keranjang.push(barang[i]);render()}
+function langsung(i){if(!user){tujuan='thrift';return ke('login')}bayar=[barang[i]];dariKeranjang=false;ke('bayar')}
+function checkout(){dariKeranjang=true;if(!keranjang.length)return alert('Keranjang kosong');bayar=[...keranjang];ke('bayar')}
+function hitung(kirim){
+ const sub=bayar.reduce((a,b)=>a+b.h,0),isJasa=bayar[0].k==='Jasa';
+ const ong=tarifKirim(kirim,km(tokoKota,$('kota').value));
+ const dOng=prog.go&&!isJasa?Math.min(ong,10000):0, diskon=prog.deals&&!isJasa?Math.min(sub*.05,10000):0;
+ return {sub,ong,dOng,diskon,total:sub+ong-dOng-diskon+2000};
+}
+function ringkas(){
+ const j=km(tokoKota,$('kota').value),gratis=prog.go&&bayar[0].k!=='Jasa';
+ $('opsi').innerHTML=Object.keys(kurir).map(n=>{const h=tarifKirim(n,j);return `<label class="opsi ${n===kurirPilih?'on':''}"><input type="radio" name="kirim" ${n===kurirPilih?'checked':''} onchange="pilihKurir('${n}')"><span><b>${tiba(j)}</b><br>${n}</span><b>${gratis?`<s>${rp(h)}</s> ${rp(h-Math.min(h,10000))}`:rp(h)}</b></label>`}).join('');
+ const x=hitung(kurirPilih);
+ $('ringkas').innerHTML=row('Jarak (otomatis)',tokoKota+' → '+$('kota').value+' ± '+j+' km')+row('Ukuran paket',paket(berat(bayar)))+row('Subtotal',rp(x.sub))+row('Ongkir',rp(x.ong))+row('ThriftGo','-'+rp(x.dOng))+row('ThriftDeals','-'+rp(x.diskon))+row('Biaya layanan',rp(2000));
+ $('total').innerHTML=rp(x.total);
+}
+function buat(e){e.preventDefault();const f=e.target,t={...hitung(kurirPilih),m:f.metode.value,kurir:kurirPilih,kota:f.kota.value,asal:tokoKota,pesan:f.pesan.value,nama:f.nama.value,hp:f.hp.value,alamat:f.alamat.value,kg:berat(bayar),items:bayar,cart:dariKeranjang};tagihan=t;if(t.m==='COD')return lunas();ke('instruksi');setTimeout(()=>{if(tagihan===t)lunas()},8000)}
+function lunas(){const t=tagihan;t.items.forEach(b=>{pesanan.push({n:b.n,h:b.h,k:b.k,s:0,log:[['Pesanan dibayar pembeli',new Date().toLocaleString('id-ID')]],m:t.m+' · '+t.kurir,no:'THR'+String(pesanan.length+1).padStart(5,'0'),t});if(b.chat)b.chat.lunas=true});if(t.cart)keranjang=keranjang.filter(b=>!t.items.includes(b));tagihan=null;if(hal==='instruksi'||hal==='bayar')ke('pesanan');else render()}
+function maju(i){const p=pesanan[i],t=p.t;p.s++;p.log.unshift([['Pesanan diproses penjual',`Paket dikirim dari ${t.asal} menuju ${t.kota} via ${km(t.asal,t.kota)>800?'udara':'darat'}`,'Paket diterima pembeli'][p.s-1],new Date().toLocaleString('id-ID')]);if(p.s===3){const c=potong(p);p.bersih=p.h-c.admin-c.deals-c.go;saldo+=p.bersih}render()}
+function hubungi(){const p=pesanan[detail];let i=chats.findIndex(c=>c.pesanan===p.no);if(i<0){chats.push({pesanan:p.no,nama:p.t.nama,msg:[],tawar:0});i=chats.length-1}aktif=i;ke('room')}
+const samar=x=>esc(x.length<4?x[0]+'***':x[0]+'******'+x.slice(-1));
+function rincian(){const p=pesanan[detail],t=p.t,c=potong(p);
+ return `<div class="status"><h2>${['Perlu diproses','Siap dikirim','Sudah dikirim','Selesai'][p.s]}</h2>${p.no} · ${p.log[0][1]}</div>`+card(`<h3>⌖ Alamat pengiriman</h3>${samar(t.nama)}<br>******${esc(t.hp.slice(-2))}<br>******${esc(t.alamat.slice(-18))}, ${t.kota}`+(t.pesan?`<p><b>Pesan pembeli:</b> ${esc(t.pesan)}</p>`:''))+card(`<h3>Status pengiriman</h3>${t.kurir}: ${p.no}<br>`+p.log.map((l,i)=>`<p style="border-left:3px solid ${i?'#ddd':'#2a8f7f'};padding-left:10px">${l[0]}<br><small>${l[1]}</small></p>`).join(''))+card('<h3>Informasi pembayaran</h3>'+row('Subtotal pesanan',rp(p.h))+row('Ongkir (dibayar pembeli)',rp(t.ong-t.dOng))+row('Biaya platform','-'+rp(c.admin))+row('Biaya ThriftGo','-'+rp(c.go))+row('Biaya ThriftDeals','-'+rp(c.deals))+row('Penghasilan penjual',rp(p.h-c.admin-c.go-c.deals)))+`<br><button onclick="hubungi()">Hubungi pembeli</button> <button class="g" onclick="cetak=detail;ke('resi')">Cetak resi</button> ${p.s<3?`<button onclick="maju(detail)">${['Proses pesanan','Kirim pesanan','Tandai selesai'][p.s]}</button>`:''}`}
+function cair(e){e.preventDefault();const f=e.target,n=+f.n.value;if(n>saldo)return alert('Saldo tidak cukup');saldo-=n;tarik.push({n,b:f.bank.value});render()}
+function tambah(e){e.preventDefault();const f=e.target;barang.push({n:f.n.value,h:+f.h.value,k:f.k.value,u:f.u.value,c:f.c.value,w:'#b98a80',f:URL.createObjectURL(f.f.files[0])});render()}
+function ikut(p){prog[p]=!prog[p];render()}
+
+const katalog=()=>'<h2>Thrift Marketplace</h2><input placeholder="Cari produk, kategori, ukuran, atau kondisi" oninput="saring(this.value)"><div style="display:flex;gap:10px"><input id="hmin" type="number" min="0" placeholder="Harga minimum (Rp)" oninput="saringHarga()"><input id="hmax" type="number" min="0" placeholder="Harga maksimum (Rp)" oninput="saringHarga()"></div><div class="grid">'+barang.map((b,i)=>`<div class="card item" data-h="${b.h}" data-t="${esc([b.n,b.k,b.u,b.c].join(' ').toLowerCase())}">${foto(b)}<h3>${esc(b.n)}</h3><p>${b.k} · Ukuran ${b.u} · ${b.c}<br>★ 4,8 (20 ulasan)</p><p class="harga">${rp(b.h)}</p><button onclick="langsung(${i})">Beli sekarang</button> <button class="g" onclick="beli(${i})">+ Keranjang</button></div>`).join('')+'</div>';
+const halaman={
+ register:()=>`<form class="card" style="max-width:400px;margin:auto" onsubmit="masuk(event)"><h2>Daftar Akun Baru</h2><select name="peran"><option value="beli">Pembeli</option><option value="jual">Penjual</option></select><input placeholder="Nama lengkap" required><input type="email" placeholder="Email" required><input type="password" placeholder="Kata sandi (min. 6)" minlength="6" required><button>Daftar</button><p>Sudah punya akun? <a href="#" onclick="ke('login');return false">Masuk</a></p></form>`,
+ beranda:()=>spanduk()+'<div id="jelajah">'+katalog()+halaman.repair()+halaman.upcycle()+'</div>',
+ profil:profil,
+ info:()=>card(`<h2>${infoJudul}</h2><p>Halaman ini masih contoh.</p><button onclick="ke('profil')">Kembali ke profil</button>`),
+ login:()=>`<form class="card" style="max-width:400px;margin:auto" onsubmit="masuk(event)"><h2>Masuk</h2><p>Login diperlukan untuk memesan.</p><select name="peran"><option value="beli">Pembeli</option><option value="jual">Penjual</option></select><input type="email" placeholder="Email" required><input type="password" placeholder="Kata sandi (min. 6)" minlength="6" required><button>Masuk</button></form>`,
+ thrift:()=>spanduk()+'<div id="jelajah">'+katalog()+'</div>',
+ repair:()=>daftar('repair','Clothing Repair'),
+ upcycle:()=>daftar('upcycle','Upcycling &amp; Redesign'),
+ chat:daftarChat,
+ room:ruang,
+ resi:resi,
+ rincian:rincian,
+ jasaku:()=>`<form class="card" onsubmit="gabung(event)"><h2>Daftar jasa permak / redesign</h2><select name="jenis"><option value="repair">Permak / Repair</option><option value="upcycle">Upcycling / Redesign</option></select><input name="n" placeholder="Nama usaha" required><textarea name="j" placeholder="Keahlian yang ditawarkan" required></textarea><input name="min" type="number" min="5000" placeholder="Harga minimum" required><input name="max" type="number" min="5000" placeholder="Harga maksimum" required><label>Portofolio karya (minimal 3 foto)<input name="p" type="file" accept="image/*" multiple required></label><button>Daftarkan layanan</button></form><br><div class="grid">`+mitra.map(m=>card(porto(m)+`<h3>${esc(m.n)}</h3><p>${rentang(m)}</p>`)).join('')+'</div>',
+ keranjang:()=>card('<h2>Keranjang</h2>'+(keranjang.map((b,i)=>row(esc(b.n),rp(b.h)+` <button class="g" onclick="keranjang.splice(${i},1);render()">Hapus</button>`)).join('')||'<p>Masih kosong.</p>')+'<br><button onclick="checkout()">Checkout</button>'),
+ bayar:()=>bayar.length?`<h2>Checkout</h2><form onsubmit="buat(event)">`+card('<h3>Toko Saya</h3>'+bayar.map(b=>(b.f?foto(b).replace('class="foto"','class="foto" style="width:90px;height:90px"'):'')+row(esc(b.n),rp(b.h))).join('')+'<input name="pesan" placeholder="Pesan untuk penjual (opsional)">')+card(`<h3>Alamat pengiriman</h3><input name="nama" placeholder="Nama penerima" required><input name="hp" type="tel" placeholder="Nomor HP" required><textarea name="alamat" placeholder="Jalan, nomor rumah, kecamatan, kode pos" required></textarea><label>Kota<select id="kota" name="kota" onchange="ringkas()">${opt(Object.keys(kota))}</select></label>`)+card('<h3>Opsi pengiriman</h3><div id="opsi"></div>')+card(`<h3>Metode pembayaran</h3><select name="metode">${opt(['Virtual Account BCA','Virtual Account Mandiri','QRIS','GoPay','OVO','COD'])}</select>`)+card('<h3>Rincian pembayaran</h3><div id="ringkas"></div>')+'<div class="lekat"><span>Total <b class="harga" id="total"></b></span><button>Buat pesanan</button></div></form>':card('Belum ada yang dibayar.'),
+ instruksi:()=>card(`<h2>Selesaikan pembayaran</h2>${row('Metode',tagihan.m)}${row('Total',rp(tagihan.total))}<p>${tagihan.m==='COD'?'Siapkan uang tunai saat barang diterima.':tagihan.m==='QRIS'?'Kode QRIS akan tampil di sini (simulasi).':'Kode bayar simulasi: <b>THR-DEMO-001</b>. Jangan transfer uang sungguhan.'}</p><p><b>Menunggu pembayaran…</b> Status diperbarui otomatis.</p>`),
+ pesanan:()=>card('<h2>Pesanan saya</h2>'+(pesanan.map(p=>row(esc(p.n)+'<br><small>'+p.m+'</small>',status[p.s])).join('')||'<p>Belum ada pesanan.</p>')),
+ ulasan:()=>`<form class="card" onsubmit="event.preventDefault();alert('Ulasan terkirim');this.reset()"><h2>Beri ulasan</h2><select>${opt(['★★★★★','★★★★','★★★','★★','★'])}</select><textarea placeholder="Ulasanmu" required></textarea><button>Kirim</button></form>`,
+ dashboard:()=>'<h2>Seller Center</h2>'+pesanan.map((p,i)=>p.s?'':card(`<b>🔔 Pesanan baru ${p.no}</b><br>${esc(p.n)} ke ${p.t.kota}<br><br><button onclick="detail=${i};ke('rincian')">Lihat rincian</button>`)+'<br>').join('')+'<div class="grid">'+[['Saldo',rp(saldo)],['Perlu diproses',pesanan.filter(p=>p.s<2).length],['Produk aktif',barang.length],['Rating toko','★ 4,8']].map(x=>card(x[0]+`<p class="harga">${x[1]}</p>`)).join('')+'</div>'+card('<h3>Yang perlu dilakukan</h3>'+row('Pesanan selesai',pesanan.filter(p=>p.s===3).length)+row('Program diikuti',prog.deals+prog.go)),
+ produk:()=>`<form class="card" onsubmit="tambah(event)"><h2>Tambah produk</h2><input name="n" placeholder="Nama produk" required><input name="h" type="number" min="1000" placeholder="Harga" required><select name="k">${opt(['Atasan','Bawahan','Set'])}</select><select name="u">${opt(['S','M','L'])}</select><select name="c">${opt(['Seperti baru','Baik','Ada minus'])}</select><textarea placeholder="Deskripsi kondisi asli"></textarea><label>Foto<input name="f" type="file" accept="image/*" required></label><button>Unggah</button></form><br>`+card(barang.map((b,i)=>row(esc(b.n)+' · '+rp(b.h),`<button class="g" onclick="barang.splice(${i},1);render()">Hapus</button>`)).join('')),
+ masukan:()=>'<h2>Pesanan</h2><nav>'+['Perlu dikirim','Dikirim','Selesai'].map((n,i)=>`<button class="${pilih===i?'on':'g'}" onclick="pilih=${i};render()">${n}</button>`).join('')+'</nav><br>'+(pesanan.map((p,i)=>Math.max(p.s-1,0)!==pilih?'':card(row(p.no,status[p.s])+`<h3>${esc(p.n)}</h3><p>${rp(p.h)}<br>${esc(p.m)}</p><button class="g" onclick="detail=${i};ke('rincian')">Rincian</button> <button class="g" onclick="cetak=${i};ke('resi')">Cetak resi</button> ${p.s<3?`<button onclick="maju(${i})">${['Proses pesanan','Kirim pesanan','Tandai selesai'][p.s]}</button>`:''}`)).join('')||card('<p>Belum ada pesanan.</p>')),
+ keuangan:()=>'<div class="grid">'+card(`<h2>Saldo</h2><p class="harga">${rp(saldo)}</p>${pesanan.filter(p=>p.s===3).map(p=>row(esc(p.n),'+'+rp(p.bersih))).join('')}<p>Biaya admin: atasan 6%, bawahan 5%, set 8%, jasa 4%.</p>`)+`<form class="card" onsubmit="cair(event)"><h2>Tarik dana</h2><select name="bank">${opt(['BCA','BRI','Mandiri','BNI'])}</select><input placeholder="Nomor rekening (isi contoh saja)" required><input name="n" type="number" min="50000" placeholder="Minimal Rp50.000" required><button>Ajukan penarikan</button></form></div>`+card('<h3>Riwayat penarikan</h3>'+(tarik.map(t=>row(t.b+' · Diproses 1–2 hari kerja',rp(t.n))).join('')||'<p>Belum ada.</p>')),
+ program:()=>'<h2>Program penjual</h2><div class="grid">'+[['deals','ThriftDeals','Diskon pembeli 5% (maks. Rp10.000) dan label promo di produk.','4,5% per produk terjual'],['go','ThriftGo','Potongan ongkir pembeli hingga Rp10.000 dan label gratis ongkir.','3% per produk (berat hingga 1 kg)']].map(([k,n,m,b])=>card(`<h3>${n}</h3><p>${m}</p>${row('Biaya',b)}${row('Syarat','Toko aktif, rating min. 4,5')}${row('Status',prog[k]?'Aktif':'Belum ikut')}<br><button onclick="ikut('${k}')">${prog[k]?'Berhenti':'Daftar program'}</button>`)).join('')+'</div>'
+};
+function saring(q){document.querySelectorAll('.item').forEach(e=>e.hidden=!e.dataset.t.includes(q.toLowerCase()))}
+function saringHarga(){const a=+$('hmin').value||0,m=+$('hmax').value||1e12;document.querySelectorAll('.item').forEach(e=>e.style.display=+e.dataset.h>=a&&+e.dataset.h<=m?'':'none')}
+const ikon={keranjang:'M3 4h3l2 11h10l3-8H7M10 20h.01M17 20h.01',chat:'M4 5h16v11H9l-5 4z',profil:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0'};
+const tbl=(h,n,j=0)=>`<button class="ikon ${h===hal?'on':'g'}" aria-label="${n}" title="${n}" onclick="ke('${h}')"><svg viewBox="0 0 24 24"><path d="${ikon[h]}"/></svg>${j?`<i>${j}</i>`:''}</button>`;
+function render(){
+ const menu=!user?[]:user==='jual'?[['dashboard','Dashboard'],['produk','Produk'],['masukan','Pesanan'],['jasaku','Jasa saya'],['keuangan','Keuangan'],['program','Program']]:[['thrift','Thrift'],['repair','Repair'],['upcycle','Upcycling']];
+ const baru=pesanan.filter(p=>!p.s).length;
+ $('nav').innerHTML=menu.map(([h,n])=>[h,h==='masukan'&&baru?n+' ('+baru+')':n]).map(([h,n])=>`<button class="${h===hal?'on':'g'}" onclick="ke('${h}')">${n}</button>`).join('');
+ $('aksi').innerHTML=!user?`<button class="g" onclick="ke('login')">Masuk</button><button onclick="ke('register')">Daftar</button>`:(user==='beli'?tbl('keranjang','Keranjang',keranjang.length):'')+tbl('chat','Chat',chats.filter(c=>!c.lunas).length)+tbl('profil','Profil');
+ $('app').innerHTML=halaman[hal]();
+ if(hal==='bayar'&&bayar.length)ringkas();
+}
+render();
+</script>
+</body>
+</html>
